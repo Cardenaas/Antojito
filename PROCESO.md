@@ -1,22 +1,19 @@
 # Proceso — Seguimiento del pedido
 
-## Trabajo realizado
-Organicé la pantalla de seguimiento con el estado, las etapas del pedido, el resumen y un mapa ilustrativo.
+## Plan
+Organicé la pantalla en encabezado, estado, etapas, resumen y mapa ilustrativo.
 
 ## Framework
-Elegí Bootstrap 5 para usar tarjetas y una rejilla que adapta el contenido a móvil y escritorio.
+Elegí Bootstrap 5 por sus tarjetas y rejilla responsiva, que ayudan a ordenar la información en móvil y escritorio.
 
-## Clases que usé
-- `container`: centra y limita el ancho del contenido.
-- `row` y `col-12 col-lg-*`: organizan las secciones y las adaptan a distintos tamaños.
-- `card` y `card-body`: agrupan el contenido en tarjetas.
-- `badge`: resalta el estado del pedido.
+## Decisiones
+Conservé los identificadores que necesita el JavaScript para mostrar el pedido. El mapa es ilustrativo, no muestra la ubicación real del repartidor.
 
-## Decisiones y bloqueos
-Conservé los identificadores que usa el JavaScript para mostrar el pedido. El mapa es ilustrativo y no muestra la ubicación real del repartidor. Tuve que corregir dónde estaba el bloque de estado para que JavaScript interpretara sus valores.
+## Bloqueo y solución
+La tarjeta del estado se había puesto fuera del bloque JavaScript que dibuja el pedido. La moví al contenido generado por el script y conservé el identificador del título.
 
 ## Revisión cruzada
-Pendiente: después de comentar el PR de un compañero, escribe aquí qué observaste y por qué.
+Pendiente: comentar el PR de un compañero cuando esté disponible y anotar aquí qué observé y por qué.
 
 ## Pendiente
-Completar la revisión cruzada y confirmar la vista en móvil.
+Hacer la revisión cruzada y actualizar esta sección.
