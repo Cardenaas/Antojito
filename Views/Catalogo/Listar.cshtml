@@ -1,0 +1,51 @@
+@model IReadOnlyList<Antojito.Models.Producto>
+@{
+    ViewData["Title"] = "Catálogo de Antojito";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+        body { margin: 0; padding: 28px 16px; background: #fff6ea; color: #343434; font-family: Arial, sans-serif; }
+        main { max-width: 960px; margin: auto; }
+        header { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:24px; }
+        h1 { margin:0; color:#d84c2b; } .marca { font-weight:700; color:#d84c2b; }
+        .productos { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+        article { background:#fff; border:1px solid #eadfd1; border-radius:16px; padding:18px; box-shadow:0 5px 18px #4422110c; }
+        article h2 { margin:0 0 8px; font-size:19px; } .categoria { color:#766c62; font-size:13px; }
+        .descripcion { min-height:40px; } .precio { color:#c64224; font-weight:700; font-size:18px; }
+        .vacio { background:white; padding:20px; border-radius:12px; }
+        @@media(max-width:560px) { header { align-items:start; flex-direction:column; } }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <div><div class="marca">Antojito · el de confianza</div><h1>Catálogo</h1></div>
+        <a href="/menu.html">Ir a la experiencia Antojito</a>
+    </header>
+    @if (Model.Count == 0)
+    {
+        <p class="vacio">Aún no hay productos disponibles.</p>
+    }
+    else
+    {
+        <section class="productos" aria-label="Productos disponibles">
+        @foreach (var producto in Model)
+        {
+            <article>
+                <div class="categoria">@producto.Categoria</div>
+                <h2>@producto.Nombre</h2>
+                <p class="descripcion">@producto.Descripcion</p>
+                <div class="precio">@producto.Precio.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("es-CO"))</div>
+            </article>
+        }
+        </section>
+    }
+</main>
+</body>
+</html>
