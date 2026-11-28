@@ -1,14 +1,22 @@
 # Proceso — Seguimiento del pedido
 
-## Plan
-1. Organizar el encabezado y el estado actual.
-2. Presentar las etapas del pedido.
-3. Organizar el resumen del pedido.
-4. Mostrar un mapa ilustrativo.
-5. Revisar la adaptación a móvil.
+## Trabajo realizado
+Organicé la pantalla de seguimiento con el estado, las etapas del pedido, el resumen y un mapa ilustrativo.
 
 ## Framework
-Elegí Bootstrap 5 por sus tarjetas y rejilla responsiva. Me permite apilar el contenido en móvil y organizarlo en columnas en pantallas más anchas.
+Elegí Bootstrap 5 para usar tarjetas y una rejilla que adapta el contenido a móvil y escritorio.
+
+## Clases que usé
+- `container`: centra y limita el ancho del contenido.
+- `row` y `col-12 col-lg-*`: organizan las secciones y las adaptan a distintos tamaños.
+- `card` y `card-body`: agrupan el contenido en tarjetas.
+- `badge`: resalta el estado del pedido.
+
+## Decisiones y bloqueos
+Conservé los identificadores que usa el JavaScript para mostrar el pedido. El mapa es ilustrativo y no muestra la ubicación real del repartidor. Tuve que corregir dónde estaba el bloque de estado para que JavaScript interpretara sus valores.
+
+## Revisión cruzada
+Pendiente: después de comentar el PR de un compañero, escribe aquí qué observaste y por qué.
 
 ## Pendiente
-Construir la pantalla por partes, revisar móvil y comentar el PR de un compañero.
+Completar la revisión cruzada y confirmar la vista en móvil.
