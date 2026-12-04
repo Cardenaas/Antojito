@@ -43,8 +43,11 @@ function renderCategorias() {
     const categorias = ['Todo', ...new Set(productos.map(p => p.categoria))];
     const cont = document.getElementById('categorias');
     cont.innerHTML = categorias.map(c =>
-        `<button class="chip ${c === categoriaActiva ? 'activo' : ''}" onclick="cambiarCategoria('${c}')">${c}</button>`
+        `<button class="chip ${c === categoriaActiva ? 'activo' : ''}" data-categoria="${escaparHtml(c)}">${escaparHtml(c)}</button>`
     ).join('');
+    cont.querySelectorAll('[data-categoria]').forEach(boton => {
+        boton.addEventListener('click', () => cambiarCategoria(boton.dataset.categoria || 'Todo'));
+    });
 }
 
 function cambiarCategoria(c) {
@@ -57,19 +60,51 @@ function renderProductos() {
     const productos = getProductos().filter(p => categoriaActiva === 'Todo' || p.categoria === categoriaActiva);
     const cont = document.getElementById('productos');
     cont.innerHTML = productos.map(p => `
-        <div class="producto-card" style="${p.disponible ? '' : 'opacity:0.6;'}" onclick="verProducto(${p.id})">
-            <div class="foto">${p.emoji}</div>
+        <div class="producto-card" style="${p.disponible ? '' : 'opacity:0.6;'}" onclick="verProducto(${Number(p.id)})">
+            <div class="foto">${escaparHtml(p.emoji || '🍽️')}</div>
             <div class="info">
                 ${p.disponible ? '' : '<span class="badge-agotado">Agotado</span>'}
-                <h3>${p.nombre}</h3>
-                <p class="desc">${p.desc}</p>
+                <h3>${escaparHtml(p.nombre)}</h3>
+                <p class="desc">${escaparHtml(p.desc || p.descripcion || '')}</p>
                 <div class="fila-precio">
                     <span class="precio">${fmt(p.precio)}</span>
-                    ${p.disponible ? `<span class="btn-agregar" onclick="agregarRapido(event, ${p.id})">+</span>` : ''}
+                    ${p.disponible ? `<span class="btn-agregar" onclick="agregarRapido(event, ${Number(p.id)})">+</span>` : ''}
                 </div>
             </div>
         </div>
     `).join('');
+}
+
+function escaparHtml(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[caracter]);
+}
+
+async function cargarCatalogoDesdeApi() {
+    try {
+        const respuesta = await fetch('/api/productos', { headers: { Accept: 'application/json' } });
+        if (!respuesta.ok) return;
+
+        const productosApi = await respuesta.json();
+        if (!Array.isArray(productosApi)) return;
+
+        saveProductos(productosApi.map(producto => ({
+            id: Number(producto.id),
+            nombre: String(producto.nombre ?? ''),
+            categoria: String(producto.categoria ?? 'Otros'),
+            precio: Number(producto.precio),
+            disponible: Boolean(producto.disponible),
+            emoji: '🍽️',
+            desc: String(producto.descripcion ?? '')
+        })));
+
+        renderCategorias();
+        renderProductos();
+        actualizarBarraCarrito();
+    } catch (error) {
+        console.info('La API no está disponible; se mantiene el catálogo de demostración local.', error);
+    }
 }
 
 function verProducto(id) {
@@ -87,6 +122,7 @@ renderCategorias();
 renderProductos();
 actualizarBarraCarrito();
 document.getElementById('sesion-usuario').textContent = 'Sesión: ' + getSesion().nombre;
+cargarCatalogoDesdeApi();
 </script>
 </body>
 </html>
