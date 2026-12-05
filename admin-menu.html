@@ -51,7 +51,7 @@
     </main>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js"></script><script src="enhancements.js"></script><script src="guard.js"></script><script src="admin-crud.js"></script>
 <script>const sesion = exigirAdmin(); if (!sesion) throw new Error('Permisos de administrador requeridos');</script>
 <script>
 function renderTabla() {
@@ -127,3 +127,6 @@ document.getElementById('sesion-usuario').textContent = 'Sesión: ' + getSesion(
 </script>
 </body>
 </html>
+
+
+

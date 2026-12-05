@@ -33,7 +33,12 @@ public sealed class ProductosApiController(AntojitoDbContext db) : ControllerBas
                 producto.Categoria,
                 producto.Descripcion,
                 producto.Precio,
-                producto.Disponible))
+                producto.Disponible,
+                producto.PrecioAntes,
+                producto.Descuento,
+                producto.Combo,
+                producto.Adiciones.OrderBy(adicion => adicion.Orden)
+                    .Select(adicion => new AdicionRespuesta(adicion.Nombre, adicion.Precio)).ToList()))
             .ToListAsync(cancellationToken);
 
         return Ok(productos);
@@ -55,7 +60,12 @@ public sealed class ProductosApiController(AntojitoDbContext db) : ControllerBas
                 producto.Categoria,
                 producto.Descripcion,
                 producto.Precio,
-                producto.Disponible))
+                producto.Disponible,
+                producto.PrecioAntes,
+                producto.Descuento,
+                producto.Combo,
+                producto.Adiciones.OrderBy(adicion => adicion.Orden)
+                    .Select(adicion => new AdicionRespuesta(adicion.Nombre, adicion.Precio)).ToList()))
             .SingleOrDefaultAsync(cancellationToken);
 
         return producto is null ? NotFound() : Ok(producto);
@@ -68,4 +78,10 @@ public sealed record ProductoRespuesta(
     string Categoria,
     string? Descripcion,
     decimal Precio,
-    bool Disponible);
+    bool Disponible,
+    decimal? PrecioAntes,
+    int Descuento,
+    string? Combo,
+    IReadOnlyList<AdicionRespuesta> Adiciones);
+
+public sealed record AdicionRespuesta(string Nombre, decimal Precio);

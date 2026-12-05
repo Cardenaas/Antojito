@@ -10,11 +10,13 @@ const LS_PEDIDOS = 'antojito_pedidos';
 const LS_ULTIMO_PEDIDO = 'antojito_ultimo_pedido';
 const LS_SESION = 'antojito_sesion';
 
-const ORDEN_ESTADOS = ['recibido', 'preparacion', 'listo', 'entregado'];
+const ORDEN_ESTADOS = ['recibido', 'preparacion', 'listo', 'camino', 'llego', 'entregado'];
 const NOMBRE_ESTADO = {
-    recibido: 'Recibido',
-    preparacion: 'En preparación',
-    listo: 'Listo',
+    recibido: 'Tomando orden',
+    preparacion: 'Cocinando',
+    listo: 'Listo para despachar',
+    camino: 'En camino',
+    llego: 'El repartidor llegó',
     entregado: 'Entregado',
     cancelado: 'Cancelado'
 };
@@ -222,3 +224,5 @@ function crearPedidoDesdeCarrito(costoDomicilio, datosEntrega = {}) {
 function claseEstado(estado) {
     return 'estado-' + estado;
 }
+
+

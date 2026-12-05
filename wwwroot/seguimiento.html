@@ -37,7 +37,7 @@
 
 </div>
 
-<script src="script.js"></script>
+<script src="script.js"></script><script src="enhancements.js"></script><script src="guard.js"></script><script src="admin-crud.js"></script>
 <script>const sesion = exigirCliente(); if (!sesion) throw new Error('Sesión requerida');</script>
 <script>
 const idUltimo = Number(localStorage.getItem(LS_ULTIMO_PEDIDO));
@@ -52,7 +52,7 @@ if (!pedido) {
     document.getElementById('titulo-pedido').textContent = 'Pedido #' + pedido.id;
 
     const iActual = ORDEN_ESTADOS.indexOf(pedido.estado);
-    const nombresPasos = { recibido: 'Recibido', preparacion: 'En preparación', listo: 'Listo', entregado: 'Entregado' };
+    const nombresPasos = { recibido: 'Tomando orden', preparacion: 'Cocinando', listo: 'Listo para despachar', camino: 'En camino', llego: 'El repartidor llegó', entregado: 'Entregado' };
     const descPasos = {
         recibido: 'Tu pedido llegó a la cocina · ' + pedido.hora,
         preparacion: 'El equipo de cocina está armando tu pedido',
@@ -84,7 +84,7 @@ if (!pedido) {
             </p>
         </div>
 
-        <div class="linea-tiempo">${pasosHtml}</div>
+        <div class="linea-tiempo">${pasosHtml}</div><div class="tarjeta" style="height:180px;position:relative;background:linear-gradient(135deg,#e4f0e4,#f7ead4);overflow:hidden"><strong>🗺️ Mapa de entrega (simulación)</strong><div style="position:absolute;left:8%;top:60%;font-size:28px">🏪</div><div style="position:absolute;left:48%;top:42%;font-size:26px">🛵</div><div style="position:absolute;right:8%;top:20%;font-size:28px">📍</div><svg viewBox="0 0 400 150" style="position:absolute;inset:30px 0 0;width:100%;height:140px"><path d="M30 115 Q130 10 205 70 T370 20" fill="none" stroke="#e8542b" stroke-width="5" stroke-dasharray="8 7"/></svg></div>
 
         <p class="seccion-titulo">Resumen</p>
         <div class="tarjeta">
@@ -99,3 +99,8 @@ if (!pedido) {
 </script>
 </body>
 </html>
+
+
+
+
+

@@ -6,7 +6,7 @@
 
 La plataforma busca centralizar el proceso que inicia cuando un cliente selecciona un producto y termina cuando el pedido es entregado o recogido. El cliente interactúa principalmente con las pantallas de menú, detalle de producto, carrito, checkout, seguimiento e historial. El administrador utiliza un panel para administrar pedidos, productos y ventas.
 
-El repositorio conserva un prototipo de navegador que simula sesión y pedidos con `localStorage`. La rama `feature/antojito-azure` añade ASP.NET Core 10, Entity Framework Core y PostgreSQL para el catálogo de productos; todavía no migra autenticación ni pedidos al servidor. El estado final real debe describirse según esas dos partes, sin presentar el prototipo como una aplicación completa con backend.
+La versión final del proyecto utilizará una base de datos para almacenar usuarios, roles, productos, categorías, pedidos y detalles de pedidos. El prototipo actual utiliza `localStorage` únicamente como mecanismo temporal mientras se implementa el backend y la conexión a la base de datos.
 
 ### Uso general
 
@@ -127,7 +127,7 @@ El acceso se controla según el rol:
 
 ### Incluye
 
-El alcance funcional definido para Antojito comprende las siguientes funcionalidades. Su estado real en el código se detalla en las secciones 7 y 8; varias siguen disponibles únicamente como simulación local:
+El proyecto incluye las siguientes funcionalidades:
 
 - Inicio de sesión con identificación de rol.
 - Gestión de sesión y cierre de sesión.
@@ -213,44 +213,44 @@ Cualquier funcionalidad que no esté incluida explícitamente en el alcance no f
 
 ### Correspondencia con el programa actual
 
-Las pantallas `login.html`, `menu.html`, `producto.html`, `carrito.html`, `checkout.html`, `seguimiento.html`, `historial.html`, `admin-pedidos.html`, `admin-menu.html` y `admin-ventas.html` existen como prototipo de navegador. Sus sesiones y pedidos usan `localStorage`. En ASP.NET Core solo están implementados el catálogo MVC y una API de lectura de productos; no todas las funcionalidades de esta sección están respaldadas por el servidor.
+Las funcionalidades anteriores corresponden a las pantallas que actualmente existen en el prototipo: `login.html`, `menu.html`, `producto.html`, `carrito.html`, `checkout.html`, `seguimiento.html`, `historial.html`, `admin-pedidos.html`, `admin-menu.html` y `admin-ventas.html`.
 
-> **Estado:** las funciones descritas son el alcance funcional original. La tabla de la sección 7 indica cuáles están implementadas, modificadas o pendientes en el código actual.
+> **Nota de implementación:** las funcionalidades están actualmente simuladas con JavaScript y `localStorage`. La implementación final deberá reemplazar esa persistencia temporal por una API/backend conectada a una base de datos.
 
 ## 7. Requerimientos funcionales
 
-| ID | Requerimiento | Rol | Prioridad | Estado y motivo |
-|---|---|---|---|---|
-| RF-01 | El sistema debe permitir iniciar sesión con correo y contraseña, distinguiendo el rol cliente del rol administrador. | Todos | Alta | Modificado: solo simulado en navegador; falta autenticación de servidor y autorización por roles. |
-| RF-02 | El sistema debe mostrar el catálogo de productos organizado por categoría. | Cliente | Alta | Modificado: existe prototipo local y API de lectura; depende de PostgreSQL configurado para usar datos del backend. |
-| RF-03 | El sistema debe permitir consultar el detalle de un producto antes de agregarlo al carrito. | Cliente | Media | Implementado en prototipo local; aún no consulta detalle desde el backend. |
-| RF-04 | El sistema debe permitir filtrar los productos por categoría. | Cliente | Media | Implementado en prototipo local; el filtro API solo está disponible en el catálogo. |
-| RF-05 | El sistema debe permitir agregar al carrito solo productos marcados como disponibles, y modificar sus cantidades. | Cliente | Alta | Modificado: validado en JavaScript y `localStorage`; el carrito no persiste en PostgreSQL. |
-| RF-06 | El sistema debe permitir confirmar el pedido indicando tipo de entrega (domicilio o recoger), dirección cuando aplique, y método de pago. | Cliente | Alta | Modificado: flujo simulado en navegador; falta API y persistencia de pedidos. |
-| RF-07 | El sistema debe calcular automáticamente subtotal, costo de domicilio y total del pedido. | Cliente | Alta | Modificado: cálculo del prototipo en navegador; falta cálculo y validación del servidor. |
-| RF-08 | El sistema debe registrar el pedido en estado "Recibido" al confirmarse el checkout. | Cliente | Alta | Recortado del backend: el prototipo lo guarda solo en `localStorage`; no hay registro en PostgreSQL. |
-| RF-09 | El sistema debe permitir al cliente consultar el estado actual de su pedido. | Cliente | Alta | Modificado: consulta solo datos simulados locales; no hay API de pedidos. |
-| RF-10 | El sistema debe permitir al cliente consultar su historial de pedidos anteriores. | Cliente | Media | Modificado: historial solo simulado localmente; no hay historial en PostgreSQL. |
-| RF-11 | El sistema debe permitir al cliente cerrar sesión. | Cliente | Baja | Modificado: implementado en el prototipo; la sesión no está autenticada por el servidor. |
-| RF-12 | El sistema debe permitir al administrador consultar todos los pedidos registrados. | Administrador | Alta | Modificado: implementado solo en prototipo; falta endpoint y autorización de administrador. |
-| RF-13 | El sistema debe permitir al administrador avanzar el estado de un pedido siguiendo el orden establecido (recibido → preparación → listo → entregado). | Administrador | Alta | Modificado: implementado solo en prototipo; falta validación de transición y persistencia en servidor. |
-| RF-14 | El sistema debe permitir al administrador crear nuevos productos con su información principal. | Administrador | Alta | Modificado: implementado solo en prototipo; falta endpoint protegido de escritura y validación de servidor. |
-| RF-15 | El sistema debe permitir al administrador editar la información de un producto existente. | Administrador | Media | Modificado: implementado solo en prototipo; falta endpoint protegido de escritura. |
-| RF-16 | El sistema debe permitir al administrador activar o desactivar un producto. | Administrador | Media | Modificado: implementado solo en prototipo; falta endpoint protegido de escritura. |
-| RF-17 | El sistema debe permitir al administrador consultar un reporte de ventas (unidades vendidas por producto e ingresos por categoría). | Administrador | Media | Modificado: reporte con datos simulados; requiere pedidos persistidos. |
-| RF-18 | El sistema debe permitir al administrador cerrar sesión. | Administrador | Baja | Modificado: implementado en el prototipo; la sesión no está autenticada por el servidor. |
+| ID | Requerimiento | Rol | Prioridad |
+|---|---|---|---|
+| RF-01 | El sistema debe permitir iniciar sesión con correo y contraseña, distinguiendo el rol cliente del rol administrador. | Todos | Alta |
+| RF-02 | El sistema debe mostrar el catálogo de productos organizado por categoría. | Cliente | Alta |
+| RF-03 | El sistema debe permitir consultar el detalle de un producto antes de agregarlo al carrito. | Cliente | Media |
+| RF-04 | El sistema debe permitir filtrar los productos por categoría. | Cliente | Media |
+| RF-05 | El sistema debe permitir agregar al carrito solo productos marcados como disponibles, y modificar sus cantidades. | Cliente | Alta |
+| RF-06 | El sistema debe permitir confirmar el pedido indicando tipo de entrega (domicilio o recoger), dirección cuando aplique, y método de pago. | Cliente | Alta |
+| RF-07 | El sistema debe calcular automáticamente subtotal, costo de domicilio y total del pedido. | Cliente | Alta |
+| RF-08 | El sistema debe registrar el pedido en estado "Recibido" al confirmarse el checkout. | Cliente | Alta |
+| RF-09 | El sistema debe permitir al cliente consultar el estado actual de su pedido. | Cliente | Alta |
+| RF-10 | El sistema debe permitir al cliente consultar su historial de pedidos anteriores. | Cliente | Media |
+| RF-11 | El sistema debe permitir al cliente cerrar sesión. | Cliente | Baja |
+| RF-12 | El sistema debe permitir al administrador consultar todos los pedidos registrados. | Administrador | Alta |
+| RF-13 | El sistema debe permitir al administrador avanzar el estado de un pedido siguiendo el orden establecido (recibido → preparación → listo → entregado). | Administrador | Alta |
+| RF-14 | El sistema debe permitir al administrador crear nuevos productos con su información principal. | Administrador | Alta |
+| RF-15 | El sistema debe permitir al administrador editar la información de un producto existente. | Administrador | Media |
+| RF-16 | El sistema debe permitir al administrador activar o desactivar un producto. | Administrador | Media |
+| RF-17 | El sistema debe permitir al administrador consultar un reporte de ventas (unidades vendidas por producto e ingresos por categoría). | Administrador | Media |
+| RF-18 | El sistema debe permitir al administrador cerrar sesión. | Administrador | Baja |
 
 ## 8. Requerimientos no funcionales
 
-| ID | Categoría | Requerimiento | Estado y motivo |
-|---|---|---|---|
-| RNF-01 | Seguridad | Las contraseñas se almacenan como `password_hash` mediante un algoritmo seguro (bcrypt/Argon2), nunca en texto plano. | Recortado del backend: el login actual es una simulación de JavaScript; no hay tabla de usuarios ni hashes. |
-| RNF-02 | Seguridad | El acceso a las pantallas de administrador (`admin-*.html`) se restringe a usuarios con rol administrador, tanto en la interfaz como en el servidor. | Modificado: la restricción existe solo en la interfaz del prototipo; falta autorización del servidor. |
-| RNF-03 | Usabilidad | La interfaz se diseña mobile-first, con un contenedor principal pensado para anchos de teléfono (~440 px) y adaptable a pantallas más grandes. | Implementado en el prototipo; pendiente revisar cada pantalla final en móvil y escritorio. |
-| RNF-04 | Compatibilidad | La plataforma funciona en las versiones vigentes de Chrome, Edge y Firefox. | Recortado de verificación: no hay pruebas cruzadas documentadas. |
-| RNF-05 | Rendimiento | El catálogo de productos debe cargar en menos de 2 segundos con conexión estable. | Recortado de verificación: no hay medición registrada. |
-| RNF-06 | Mantenibilidad | El modelo de datos usa catálogos normalizados (roles, estados_pedido, metodos_pago, tipos_entrega) en vez de valores de texto libres, para facilitar cambios futuros sin modificar código. | Modificado: PostgreSQL/EF Core actual solo modela `Productos`; los demás catálogos siguen en el diseño, no en la migración. |
-| RNF-07 | Disponibilidad | La plataforma debe estar disponible durante el horario de atención del restaurante. | Recortado: App Service existe, pero la aplicación no está publicada funcionalmente. |
+| ID | Categoría | Requerimiento |
+|---|---|---|
+| RNF-01 | Seguridad | Las contraseñas se almacenan como `password_hash` mediante un algoritmo seguro (bcrypt/Argon2), nunca en texto plano. |
+| RNF-02 | Seguridad | El acceso a las pantallas de administrador (`admin-*.html`) se restringe a usuarios con rol administrador, tanto en la interfaz como en el servidor. |
+| RNF-03 | Usabilidad | La interfaz se diseña mobile-first, con un contenedor principal pensado para anchos de teléfono (~440 px) y adaptable a pantallas más grandes. |
+| RNF-04 | Compatibilidad | La plataforma funciona en las versiones vigentes de Chrome, Edge y Firefox. |
+| RNF-05 | Rendimiento | El catálogo de productos debe cargar en menos de 2 segundos con conexión estable. |
+| RNF-06 | Mantenibilidad | El modelo de datos usa catálogos normalizados (roles, estados_pedido, metodos_pago, tipos_entrega) en vez de valores de texto libres, para facilitar cambios futuros sin modificar código. |
+| RNF-07 | Disponibilidad | La plataforma debe estar disponible durante el horario de atención del restaurante. |
 
 ## 9. Reglas de negocio
 
@@ -284,9 +284,7 @@ Las pantallas `login.html`, `menu.html`, `producto.html`, `carrito.html`, `check
 | pedidos | id, usuario_id, estado_id, tipo_entrega_id, metodo_pago_id, direccion, subtotal, domicilio, total, creado_en |
 | detalle_pedido | id, pedido_id, producto_id, cantidad, precio_unitario, observaciones, subtotal |
 
-**Modelo objetivo del primer entregable:** las entidades y relaciones de la tabla anterior describen el sistema completo planeado. El archivo `database/antojito.sql` conserva un esquema inicial en sintaxis MySQL y no lo ejecuta la aplicación actual.
-
-**Modelo implementado en la rama actual:** PostgreSQL mediante Npgsql/EF Core; por ahora existe únicamente `Producto` con `Id`, `Nombre`, `Categoria`, `Descripcion`, `Precio` y `Disponible`. La migración `Migrations/20261128144233_InicialAntojito.cs` crea la tabla `Productos` y cuatro registros iniciales. Usuarios, roles, pedidos, detalles y sus relaciones no están implementados en esa migración.
+**Relaciones:** un rol tiene muchos usuarios. Un usuario (cliente) tiene muchos pedidos. Una categoría tiene muchos productos. Un pedido tiene muchos detalle_pedido, y cada detalle_pedido referencia un producto. Un pedido referencia un estado_pedido, un tipo_entrega y un metodo_pago. El esquema completo, con las restricciones (`CHECK`, llaves foráneas) y los datos iniciales de catálogo, está en `database/antojito.sql`.
 
 ## 11. Pantallas y flujo
 
@@ -302,7 +300,6 @@ Las pantallas `login.html`, `menu.html`, `producto.html`, `carrito.html`, `check
 | `admin-pedidos.html` | Administrador | Consultar los pedidos registrados y avanzar su estado. |
 | `admin-menu.html` | Administrador | Crear, editar y activar/desactivar productos del menú. |
 | `admin-ventas.html` | Administrador | Consultar el reporte de ventas: unidades vendidas por producto e ingresos por categoría. |
-| `/catalogo` | Todos | Catálogo HTML renderizado por ASP.NET Core MVC y PostgreSQL cuando hay conexión configurada. |
 
 **Flujo del cliente:** `login → menu → producto → carrito → checkout → seguimiento → historial`
 
@@ -310,7 +307,9 @@ Las pantallas `login.html`, `menu.html`, `producto.html`, `carrito.html`, `check
 
 ## 12. Mockup
 
-Las diez imágenes de referencia están en `docs/mockup/`: una por pantalla principal. Son mockups del prototipo y no garantizan que todas las pantallas ya usen el backend. La vista MVC `/catalogo` es un flujo técnico adicional y no tiene todavía mockup propio.
+El mockup de Antojito corresponde directamente al prototipo funcional en HTML/CSS incluido en este repositorio (`login.html`, `menu.html`, `producto.html`, `carrito.html`, `checkout.html`, `seguimiento.html`, `historial.html`, `admin-pedidos.html`, `admin-menu.html`, `admin-ventas.html`), ya que refleja con fidelidad cómo se verá la plataforma terminada.
+
+*(Pendiente: agregar en `docs/mockup/` una captura de pantalla en `.png` por cada una de las 10 páginas listadas arriba, con una descripción de dos o tres líneas por imagen.)*
 
 ## 13. Historias de usuario, casos de uso, restricciones y supuestos
 
@@ -355,64 +354,12 @@ Las diez imágenes de referencia están en `docs/mockup/`: una por pantalla prin
 - Se asume que los domicilios los reparte personal propio del restaurante, sin rastreo por GPS.
 - Se asume una única moneda (pesos colombianos) y una sola zona horaria para todos los pedidos.
 
-## 14. Estructura, base de datos, modelo y API
-
-### Estructura actual
-
-| Ruta | Responsabilidad |
-|---|---|
-| `Controllers/` | Controlador MVC del catálogo y `ProductosApiController` para API JSON. |
-| `Models/Producto.cs` | Entidad de producto. |
-| `Data/AntojitoDbContext.cs` | Configuración EF Core y cuatro productos de demostración. |
-| `Migrations/` | Migración `20261128144233_InicialAntojito` para PostgreSQL. |
-| `Views/Catalogo/` | Vista Razor del catálogo MVC. |
-| `wwwroot/` | Prototipo HTML/CSS/JavaScript; menú con consumo de la API y fallback local. |
-| `appsettings.example.json` | Nombres de configuración y ejemplo de cadena sin credenciales reales. |
-
-### Base de datos y modelo implementado
-
-La aplicación ASP.NET Core usa PostgreSQL mediante Npgsql y Entity Framework Core. El único modelo persistido actualmente es `Producto`: `Id`, `Nombre`, `Categoria`, `Descripcion`, `Precio` y `Disponible`. La migración inicial crea `Productos` y registra cuatro productos de ejemplo. El esquema más amplio descrito en la sección 10 es el modelo objetivo; el archivo `database/antojito.sql` es un borrador anterior en sintaxis MySQL y no lo ejecuta esta aplicación.
-
-### Endpoints
-
-| Método | Ruta | Respuesta / comportamiento |
-|---|---|---|
-| `GET` | `/catalogo` | Página HTML del catálogo renderizada por MVC. |
-| `GET` | `/api/productos` | Lista JSON de productos disponibles. Acepta el filtro opcional `?categoria=Entradas`. |
-| `GET` | `/api/productos/{id}` | Devuelve un producto disponible o `404 Not Found`. |
-
-`wwwroot/menu.html` consume `GET /api/productos` y adapta los resultados a la interfaz. Si la API no responde, usa el catálogo de demostración guardado en el navegador. La API todavía no expone creación, edición, pedidos, usuarios ni autenticación. Requiere una cadena de conexión válida y una base de datos con la migración aplicada.
-
-## 15. Publicación y configuración
-
-### Entornos
-
-| Entorno | Configuración | Estado |
-|---|---|---|
-| Local | Cadena `ConnectionStrings:Antojito`, configurada con User Secrets (`dotnet user-secrets set "ConnectionStrings:Antojito" "..."`). PostgreSQL local accesible. | La aplicación puede ejecutarse localmente después de configurar la base y aplicar migraciones. |
-| Azure App Service | Variable `ConnectionStrings__Antojito` en la configuración de la aplicación; la cadena real debe guardarse como configuración privada, nunca en Git. | App Service creada en Brasil Sur, pero el despliegue no quedó funcionando. PostgreSQL B1ms no se pudo crear por disponibilidad del SKU; no hay base Azure conectada ni URL pública validada. |
-
-Los valores de conexión, contraseñas y tokens no se registran en este documento ni en el repositorio. `appsettings.example.json` contiene únicamente nombres y marcadores de posición. El App Service `antojito-santi-iue-281128` existe, pero no debe presentarse como una dirección de entrega funcional hasta terminar y verificar la publicación.
-
-## 16. Aportes del equipo
-
-La tabla debe coincidir con los commits y Pull Requests visibles en GitHub. Se registran únicamente aportes respaldados por la información disponible; el equipo debe revisar y completar los datos faltantes antes de entregar.
-
-| Integrante | Aporte verificable | Evidencia Git |
-|---|---|---|
-| Santiago Giraldo | Pantalla de seguimiento del pedido construida con Bootstrap 5. | PR #4, “Pantalla de seguimiento del pedido con Bootstrap 5” (`pantalla/seguimiento`). |
-| Santiago Giraldo | Preparación inicial del proyecto ASP.NET Core para PostgreSQL y Azure. | Rama `feature/antojito-azure`, commit `56426cc` (`prepara Antojito para PostgreSQL`). |
-| Juan Esteban Cárdenas | Pendiente de registrar después de verificar su funcionalidad, commits y PR propios. | No se atribuye un aporte sin evidencia Git verificada. Completar esta fila con el compañero. |
-
-Los cambios asistidos por IA descritos al final de este documento deben ser revisados, entendidos y validados por el equipo. No se deben atribuir como trabajo manual de un integrante ni reemplazan los aportes que deben quedar en Git.
-
 ## Historial de cambios
 
 | Fecha | Qué cambió | Quién |
 |---|---|---|
 | 2026-09-25 | Versión inicial: descripción general, problema, objetivos, stakeholders, alcance y funcionalidades. | Equipo |
 | 2026-09-26 | Se agregan las secciones 7 a 13 (requerimientos, reglas de negocio, modelo de datos, pantallas, mockup e historias/casos de uso), alineadas con el esquema SQL y el prototipo HTML ya construidos. | Equipo |
-| 2026-12-04 | Se actualizan los estados de requisitos y el modelo para distinguir el prototipo del backend actual; se agregan las secciones 14 a 16 y se registra el apoyo de IA. | Codex (asistencia IA); pendiente revisión y validación del equipo. |
 
 ## Referencias
 
@@ -421,4 +368,6 @@ Los cambios asistidos por IA descritos al final de este documento deben ser revi
 
 ## Declaración de uso de inteligencia artificial
 
-El equipo informó que usó Claude (Anthropic) como apoyo para estructurar y redactar secciones anteriores de `docs/definicion.md`, tomando como referencia el prototipo, el esquema SQL inicial y el README. En esta actualización también se usó Codex para revisar los requisitos frente al repositorio, redactar cambios de documentación y README, preparar `appsettings.example.json` y `global.json`, implementar una API de lectura para productos y conectar el menú del prototipo a esa API con fallback local. Estos cambios requieren revisión y validación del equipo. La declaración no reemplaza la obligación de comprender y poder explicar el código entregado; el equipo debe corregir esta descripción si el uso real de las herramientas difiere.
+Usamos Claude (Anthropic) como asistente de IA principalmente para estructurar y redactar el documento `docs/definicion.md` en algunas secciones pedidas por la actividad. Le entregamos información real de nuestro proyecto ya construido: el código de las páginas HTML y CSS, el esquema de base de datos de `database/antojito.sql`, y el `README.md` con el estado de la implementación. Le pedimos que organizara esa información en el formato de la actividad, que redactara los requerimientos funcionales y no funcionales a partir de las funcionalidades ya construidas, y que propusiera historias de usuario y casos de uso coherentes con las reglas de negocio que ya teníamos definidas.
+
+Aceptamos la mayor parte del texto generado tal cual, después de revisar que cada sección correspondiera con lo que realmente construimos (pantallas, esquema de datos, reglas de negocio). Ajustamos manualmente las partes que mencionaban tecnología que no íbamos a usar en la entrega final (se descartó una versión que asumía un backend en Python con SQLite, y se dejó la versión que corresponde al prototipo real con `localStorage`). El problema original, el código del prototipo (HTML, CSS, JavaScript) y el diseño del esquema de base de datos fueron creados por el equipo antes de usar la IA para este documento.

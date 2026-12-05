@@ -527,3 +527,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 520px) {
     .kanban { grid-template-columns: 1fr; }
 }
+
+.badge-descuento{background:#fbe4dc;color:var(--adobo);padding:3px 7px;border-radius:99px;font-size:11px;font-weight:700}
+@media(max-width:900px){.admin-main{padding:18px}.tabla-menu{display:block;overflow:auto}}

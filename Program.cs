@@ -16,6 +16,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+var defaultFiles = new DefaultFilesOptions();
+defaultFiles.DefaultFileNames.Clear();
+defaultFiles.DefaultFileNames.Add("login.html");
+app.UseDefaultFiles(defaultFiles);
 app.UseStaticFiles();
 app.UseRouting();
 
